@@ -1,0 +1,302 @@
+{
+ "fecha_noticias": "2026-12-20",
+ "fecha_publicacion": "2026-12-21",
+ "etiqueta_fecha": "LUN 21 DIC 2026",
+ "etiqueta_ayer": "LO QUE PASÓ AYER · DOM 20/12",
+ "ticker": [
+  "Las nuevas Cortes se constituyen el miércoles 23 de diciembre y abren el camino a la investidura",
+  "PP y Vox avanzan en un acuerdo para la Mesa de las nuevas Cortes",
+  "Una decena de delfines aparecen varados en distintos puntos de la costa de Galicia",
+  "Nieve en Pirineos y Valle de Arán con aviso naranja"
+ ],
+ "bloques": [
+  {
+   "id": "cabecera",
+   "tipo": "cabecera"
+  },
+  {
+   "id": "saludo",
+   "frases": [
+    {
+     "say": "¡Muy buenas! Esto es Noticias del Mundo: tres noticias, cero rodeos.",
+     "shot": "anchor",
+     "gesto": 1
+    },
+    {
+     "say": "Hoy empezamos en España y terminamos dando una vuelta por el planeta. ¡Vamos al lío!",
+     "shot": "close",
+     "humor": 1
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "num": 1,
+   "card": {
+    "kicker": "ESPAÑA · ASTURIAS",
+    "title": "DIANE AZOTA ASTURIAS CON OLAS DE 12 METROS"
+   },
+   "lower": {
+    "tag": "ASTURIAS",
+    "text": "Aviso rojo por olas de hasta 12 metros"
+   },
+   "frases": [
+    {
+     "say": "Empezamos en Asturias, donde la borrasca Diane ha puesto el Cantábrico en modo fiera.",
+     "shot": "split",
+     "g": {
+      "gid": "mapa1",
+      "type": "spainmap",
+      "region": "03",
+      "label": "ASTURIAS",
+      "sub": "Principado de Asturias"
+     }
+    },
+    {
+     "say": "Aviso rojo por olas de hasta doce metros: como un edificio de cuatro plantas.",
+     "sub": "Aviso rojo por olas de hasta 12 metros: como un edificio de 4 plantas.",
+     "shot": "full",
+     "g": {
+      "gid": "ola",
+      "type": "wave"
+     }
+    },
+    {
+     "say": "Doscientas setenta y dos incidencias, y rachas de ciento cuarenta y dos kilómetros por hora.",
+     "sub": "272 incidencias, y rachas de 142 km/h.",
+     "shot": "full",
+     "g": {
+      "gid": "stats1",
+      "type": "stats",
+      "title": "BALANCE DEL TEMPORAL",
+      "src": "Fuente: SEPA / AEMET",
+      "items": [
+       {
+        "v": 272,
+        "u": "",
+        "l": "incidencias"
+       },
+       {
+        "v": 52,
+        "u": "",
+        "l": "concejos afectados"
+       },
+       {
+        "v": 142,
+        "u": "km/h",
+        "l": "racha máxima · Picos de Europa"
+       },
+       {
+        "v": 12,
+        "u": "m",
+        "l": "olas · aviso rojo"
+       }
+      ]
+     }
+    },
+    {
+     "say": "Diane se debilita, aunque dará coletazos hasta el miércoles en el norte y el este.",
+     "shot": "split",
+     "g": {
+      "gid": "prev",
+      "type": "forecast"
+     }
+    },
+    {
+     "say": "Y después, anticiclón por Navidad: ¡el paraguas, al armario justo a tiempo para el turrón!",
+     "shot": "split",
+     "humor": 1,
+     "gesto": 1,
+     "g": {
+      "gid": "prev",
+      "type": "forecast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "puente1",
+   "frases": [
+    {
+     "say": "Y cambiamos de tema, que en España hay más giros de guion que en una serie de Netflix.",
+     "shot": "anchor",
+     "humor": 1,
+     "gesto": 1
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "num": 2,
+   "card": {
+    "kicker": "ESPAÑA · CIBERSEGURIDAD",
+    "title": "OLA DE CIBERATAQUES: RED.ES CONFIRMA UN ACCESO NO AUTORIZADO"
+   },
+   "lower": {
+    "tag": "MADRID",
+    "text": "Red.es confirma un acceso no autorizado"
+   },
+   "frases": [
+    {
+     "say": "Red punto es, que gestiona los dominios punto es, confirmó un acceso no autorizado.",
+     "sub": "Red.es, que gestiona los dominios .es, confirmó un acceso no autorizado.",
+     "shot": "split",
+     "g": {
+      "gid": "mapa2",
+      "type": "spainmap",
+      "region": "13",
+      "label": "MADRID",
+      "sub": "Sede de Red.es",
+      "cyber": 1
+     }
+    },
+    {
+     "say": "Es el último golpe de una oleada de más de veinte ciberataques en una semana.",
+     "sub": "Es el último golpe de una oleada de más de 20 ciberataques en una semana.",
+     "shot": "full",
+     "g": {
+      "gid": "red",
+      "type": "network"
+     }
+    },
+    {
+     "say": "Asegura que no ha detectado robo de datos personales.",
+     "shot": "split",
+     "g": {
+      "gid": "check",
+      "type": "checklist",
+      "title": "QUÉ DICE RED.ES",
+      "items": [
+       "Acceso no autorizado contenido",
+       "Avisados Policía Nacional, AEPD y CCN-CERT",
+       "Sin robo de datos personales detectado"
+      ]
+     }
+    },
+    {
+     "say": "Eso sí: si tu contraseña es uno, dos, tres, cuatro, hoy es buen día para cambiarla.",
+     "sub": "Eso sí: si tu contraseña es 1234, hoy es buen día para cambiarla.",
+     "shot": "close",
+     "humor": 1,
+     "gesto": 1
+    }
+   ]
+  },
+  {
+   "id": "puente",
+   "frases": [
+    {
+     "say": "Y ahora, saltamos al corazón de África.",
+     "shot": "full",
+     "g": {
+      "gid": "vuelo",
+      "type": "globe",
+      "flight": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "num": 3,
+   "card": {
+    "kicker": "INTERNACIONAL · RD CONGO",
+    "title": "LA OMS PIDE PAZ PARA FRENAR EL ÉBOLA EN EL CONGO"
+   },
+   "lower": {
+    "tag": "RD CONGO",
+    "text": "La OMS pide paz para frenar el ébola"
+   },
+   "frases": [
+    {
+     "say": "La O eme ese pide paz para frenar el ébola en el Congo, el brote que más rápido ha crecido nunca.",
+     "sub": "La OMS pide paz para frenar el ébola en el Congo, el brote que más rápido ha crecido nunca.",
+     "shot": "split",
+     "g": {
+      "gid": "globo",
+      "type": "globe",
+      "flight": 0
+     }
+    },
+    {
+     "say": "Más de trece mil quinientos casos confirmados y seis mil ochocientas muertes.",
+     "sub": "13.566 casos confirmados y 6.800 muertes.",
+     "shot": "full",
+     "g": {
+      "gid": "stats3",
+      "type": "stats",
+      "title": "BROTE DE ÉBOLA · RD CONGO",
+      "src": "Fuente: OMS, datos a 18/12/2026",
+      "items": [
+       {
+        "v": 13566,
+        "u": "",
+        "l": "casos confirmados"
+       },
+       {
+        "v": 6800,
+        "u": "",
+        "l": "muertes"
+       },
+       {
+        "v": 8,
+        "u": "",
+        "l": "provincias afectadas"
+       },
+       {
+        "v": 138,
+        "u": "",
+        "l": "ataques a la sanidad desde mayo"
+       }
+      ]
+     }
+    },
+    {
+     "say": "Donde no hay combates, la transmisión se ha frenado. Donde los hay, sigue activa.",
+     "shot": "full",
+     "g": {
+      "gid": "barras",
+      "type": "provinces"
+     }
+    },
+    {
+     "say": "En Bunia ya se prueban dos vacunas candidatas, con más de quinientos treinta participantes.",
+     "sub": "En Bunia ya se prueban 2 vacunas candidatas, con más de 530 participantes.",
+     "shot": "split",
+     "g": {
+      "gid": "globo2",
+      "type": "globe",
+      "flight": 0,
+      "zoomEast": 1
+     }
+    },
+    {
+     "say": "Sin paz, dice Tedros, no habrá forma de detener el ébola.",
+     "shot": "full",
+     "g": {
+      "gid": "cita",
+      "type": "quote",
+      "text": "Necesitamos paz para detener el ébola",
+      "who": "Tedros Adhanom Ghebreyesus",
+      "role": "Director general de la OMS"
+     }
+    }
+   ]
+  },
+  {
+   "id": "despedida",
+   "frases": [
+    {
+     "say": "Y hasta aquí las noticias. Suscríbete: ¡mañana volvemos, porque el mundo no descansa!",
+     "shot": "anchor",
+     "humor": 1,
+     "gesto": 1
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "tipo": "endcard"
+  }
+ ]
+}

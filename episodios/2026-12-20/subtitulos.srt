@@ -1,0 +1,243 @@
+1
+00:00:05,200 --> 00:00:06,900
+¡Muy buenas! Esto es Noticias
+
+2
+00:00:06,900 --> 00:00:08,300
+del Mundo: tres noticias,
+
+3
+00:00:08,300 --> 00:00:09,280
+cero rodeos.
+
+4
+00:00:09,551 --> 00:00:11,191
+Hoy empezamos en España y
+
+5
+00:00:11,191 --> 00:00:12,591
+terminamos dando una vuelta
+
+6
+00:00:12,591 --> 00:00:13,091
+por el planeta.
+
+7
+00:00:13,091 --> 00:00:14,251
+¡Vamos al lío!
+
+8
+00:00:15,790 --> 00:00:16,890
+Empezamos en Asturias,
+
+9
+00:00:16,890 --> 00:00:18,070
+donde la borrasca Diane ha
+
+10
+00:00:18,070 --> 00:00:19,470
+puesto el Cantábrico en modo
+
+11
+00:00:19,470 --> 00:00:19,770
+fiera.
+
+12
+00:00:20,044 --> 00:00:21,144
+Aviso rojo por olas de hasta
+
+13
+00:00:21,144 --> 00:00:23,064
+12 metros: como un edificio de
+
+14
+00:00:23,064 --> 00:00:23,804
+4 plantas.
+
+15
+00:00:24,076 --> 00:00:26,276
+272 incidencias,
+
+16
+00:00:26,276 --> 00:00:28,556
+y rachas de 142 km/h.
+
+17
+00:00:28,824 --> 00:00:29,764
+Diane se debilita,
+
+18
+00:00:29,764 --> 00:00:31,124
+aunque dará coletazos hasta el
+
+19
+00:00:31,124 --> 00:00:32,204
+miércoles en el norte y el
+
+20
+00:00:32,204 --> 00:00:32,504
+este.
+
+21
+00:00:34,138 --> 00:00:35,838
+Y después, anticiclón por
+
+22
+00:00:35,838 --> 00:00:37,658
+Navidad: ¡el paraguas,
+
+23
+00:00:37,658 --> 00:00:39,438
+al armario justo a tiempo para
+
+24
+00:00:39,438 --> 00:00:40,178
+el turrón!
+
+25
+00:00:40,447 --> 00:00:41,227
+Y cambiamos de tema,
+
+26
+00:00:41,227 --> 00:00:42,687
+que en España hay más giros de
+
+27
+00:00:42,687 --> 00:00:43,727
+guion que en una serie de
+
+28
+00:00:43,727 --> 00:00:44,087
+Netflix.
+
+29
+00:00:45,817 --> 00:00:47,357
+Red.es, que gestiona los
+
+30
+00:00:47,357 --> 00:00:48,477
+dominios .es,
+
+31
+00:00:48,477 --> 00:00:49,557
+confirmó un acceso no
+
+32
+00:00:49,557 --> 00:00:50,397
+autorizado.
+
+33
+00:00:50,710 --> 00:00:51,570
+Es el último golpe de una
+
+34
+00:00:51,570 --> 00:00:52,810
+oleada de más de 20
+
+35
+00:00:52,810 --> 00:00:54,090
+ciberataques en una semana.
+
+36
+00:00:54,819 --> 00:00:56,019
+Asegura que no ha detectado
+
+37
+00:00:56,019 --> 00:00:57,319
+robo de datos personales.
+
+38
+00:00:57,560 --> 00:00:58,640
+Eso sí: si tu contraseña es
+
+39
+00:00:58,640 --> 00:01:02,000
+1234, hoy es buen día para
+
+40
+00:01:02,000 --> 00:01:02,480
+cambiarla.
+
+41
+00:01:02,751 --> 00:01:04,551
+Y ahora, saltamos al corazón
+
+42
+00:01:04,551 --> 00:01:05,031
+de África.
+
+43
+00:01:06,597 --> 00:01:08,297
+La OMS pide paz para frenar el
+
+44
+00:01:08,297 --> 00:01:09,117
+ébola en el Congo,
+
+45
+00:01:09,117 --> 00:01:10,557
+el brote que más rápido ha
+
+46
+00:01:10,557 --> 00:01:11,257
+crecido nunca.
+
+47
+00:01:11,569 --> 00:01:13,689
+13.566 casos confirmados y
+
+48
+00:01:13,689 --> 00:01:15,209
+6.800 muertes.
+
+49
+00:01:15,481 --> 00:01:16,421
+Donde no hay combates,
+
+50
+00:01:16,421 --> 00:01:18,241
+la transmisión se ha frenado.
+
+51
+00:01:18,241 --> 00:01:18,661
+Donde los hay,
+
+52
+00:01:18,661 --> 00:01:19,561
+sigue activa.
+
+53
+00:01:19,743 --> 00:01:21,263
+En Bunia ya se prueban 2
+
+54
+00:01:21,263 --> 00:01:21,983
+vacunas candidatas,
+
+55
+00:01:21,983 --> 00:01:24,803
+con más de 530 participantes.
+
+56
+00:01:25,073 --> 00:01:26,453
+Sin paz, dice Tedros,
+
+57
+00:01:26,453 --> 00:01:27,993
+no habrá forma de detener el
+
+58
+00:01:27,993 --> 00:01:28,393
+ébola.
+
+59
+00:01:28,659 --> 00:01:29,699
+Y hasta aquí las noticias.
+
+60
+00:01:29,699 --> 00:01:31,679
+Suscríbete: ¡mañana volvemos,
+
+61
+00:01:31,679 --> 00:01:32,919
+porque el mundo no descansa!

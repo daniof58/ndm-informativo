@@ -1,0 +1,10 @@
+# dependencias y modelos (se reinstalan con instalar.sh)
+motor/node_modules/
+motor/.venv-voz/
+motor/cache_voz/
+motor/voces/*.onnx
+motor/voces/*.onnx.json
+# salidas pesadas de cada episodio
+episodios/*/build/
+episodios/*/*.mp4
+__pycache__/
