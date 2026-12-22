@@ -148,12 +148,13 @@ if tempo != 1.0:
               for f, a, words, sc in frases]
 
 # ---------- 3) línea de tiempo ----------
-t = 0.0; it = iter(frases)
+t = 0.0; cab0 = 0.0; it = iter(frases)
 segs, cards, cues, blocks, track = [], [], [], [], []
 for b in cfg["bloques"]:
     tipo = b.get("tipo")
     if tipo == "cabecera":
-        blocks.append({"id": b["id"], "tipo": "cabecera", "t0": 0, "t1": CABECERA}); t = CABECERA + 0.2; continue
+        cab0 = t if t == 0 else t + 0.15
+        blocks.append({"id": b["id"], "tipo": "cabecera", "t0": cab0, "t1": cab0 + CABECERA}); t = cab0 + CABECERA + 0.2; continue
     if tipo == "endcard":
         blocks.append({"id": b["id"], "tipo": "endcard", "t0": t, "t1": t + ENDCARD}); t += ENDCARD; continue
     b0 = t
@@ -204,7 +205,7 @@ def ts(x):
     return f"{int(x//3600):02d}:{int(x%3600//60):02d}:{int(x%60):02d},{int(round((x%1)*1000))%1000:03d}"
 
 (ep / "subtitulos.srt").write_text("\n".join(f"{i+1}\n{ts(c['t0'])} --> {ts(c['t1'])}\n{c['text']}\n" for i, c in enumerate(cues)))
-tl = {"fps": FPS, "total": total, "cabecera": CABECERA, "segs": segs, "cards": cards, "cues": cues, "blocks": blocks,
+tl = {"fps": FPS, "total": total, "cab0": cab0, "cabecera": cab0 + CABECERA, "segs": segs, "cards": cards, "cues": cues, "blocks": blocks,
       "rms": rms, "bright": bright, "ticker": cfg.get("ticker", []), "fecha": cfg["etiqueta_fecha"], "ayer": cfg["etiqueta_ayer"]}
 (build / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False))
 peor = min(s["qa"] for s in segs)

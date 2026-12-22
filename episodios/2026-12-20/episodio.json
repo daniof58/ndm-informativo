@@ -49,7 +49,12 @@
       "type": "spainmap",
       "region": "03",
       "label": "ASTURIAS",
-      "sub": "Principado de Asturias"
+      "sub": "Principado de Asturias",
+      "cities": [
+       "Oviedo",
+       "Gijón"
+      ],
+      "waves": 1
      }
     },
     {

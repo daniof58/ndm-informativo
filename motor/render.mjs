@@ -449,11 +449,13 @@ G.spainmap = (ctx, g, lt, box, t) => {
     ctx.font = F(700, 20); ctx.fillStyle = 'rgba(255,90,110,.45)';
     for (let k = 0; k < 22; k++) { const x = box.x + 30 + hash(k) * (box.w - 60), y = box.y + ((hash(k + 9) * box.h + t * 90) % box.h); ctx.fillText(hash(k + Math.floor(t * 6)) > .5 ? '1' : '0', x, y); }
   } else {
-    for (const cn of ['Oviedo', 'Gijón']) { if (lt < 1.6) break; const q = toScr(CITY[cn]); ctx.globalAlpha = ss(1.6, 2, lt); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(q[0], q[1], 7, 0, Math.PI * 2); ctx.fill(); ctx.font = F(700, 26); ctx.fillText(cn, q[0] + 12, q[1] + 8); ctx.globalAlpha = 1; }
+    for (const cn of g.cities || []) { if (lt < 1.6) break; const q = toScr(CITY[cn]); ctx.globalAlpha = ss(1.6, 2, lt); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(q[0], q[1], 7, 0, Math.PI * 2); ctx.fill(); ctx.font = F(700, 26); ctx.fillText(cn, q[0] + 12, q[1] + 8); ctx.globalAlpha = 1; }
     // olas animadas en la costa
+    if (g.waves) {
     ctx.strokeStyle = 'rgba(160,230,255,.7)'; ctx.lineWidth = 3;
     const q = toScr([-5.8, 43.75]);
     for (let k = 0; k < 4; k++) { ctx.globalAlpha = ss(1.4, 2, lt) * (.9 - k * .2); ctx.beginPath(); for (let x = -260; x <= 260; x += 8) { const y = q[1] - 40 - k * 26 + Math.sin(x / 30 + t * 4 + k) * 8; x === -260 ? ctx.moveTo(q[0] + x, y) : ctx.lineTo(q[0] + x, y); } ctx.stroke(); }
+    }
     ctx.globalAlpha = 1;
   }
   const c = toScr(cen);
@@ -524,7 +526,7 @@ G.stats = (ctx, g, lt, box) => {
     ctx.fillStyle = bg; rr(ctx, x, y, tw, th, 22); ctx.fill(); ctx.strokeStyle = 'rgba(63,208,255,.45)'; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = C.red; rr(ctx, x, y + 30, 10, 110, 4); ctx.fill();
     const v = it.v * eout(clamp((lt - .25 - i * .32) / 1.2));
-    const vs = fmt(v);
+    const vs = it.d ? v.toFixed(it.d).replace('.', ',') : fmt(v);
     const fs = vs.length > 5 ? 104 : 130;
     ctx.font = FD(900, fs); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(vs, x + 34, y + 150);
     if (it.u) { const w = ctx.measureText(vs).width; ctx.font = FD(900, 46); ctx.fillStyle = C.cyan; ctx.fillText(it.u, x + 44 + w, y + 148); }
@@ -685,6 +687,109 @@ G.quote = (ctx, g, lt, box, t) => {
   ctx.restore();
 };
 
+
+// ---------- gráficos del episodio 2 (reutilizables) ----------
+G.list = (ctx, g, lt, box, t) => {
+  gTitle(ctx, box, g.title, lt, g.src);
+  const n = g.items.length, top = box.y + 150, gap = 20;
+  const hh = Math.min(175, (box.h - 190 - (n - 1) * gap) / n);
+  const cols = [C.red, '#1452d1', '#e8a317', '#1fb57a', '#8a3ffc'];
+  g.items.forEach((it, i) => {
+    const p = clamp((lt - .3 - i * (g.step ?? .45)) / .4); if (p <= 0) return;
+    const x = box.x + 50, y = top + i * (hh + gap), w = box.w - 100;
+    ctx.save(); ctx.globalAlpha = p; ctx.translate((1 - eout(p)) * 90, 0);
+    ctx.fillStyle = 'rgba(20,55,150,.55)'; rr(ctx, x, y, w, hh, 20); ctx.fill();
+    ctx.strokeStyle = 'rgba(63,208,255,.35)'; ctx.lineWidth = 2; ctx.stroke();
+    const col = cols[i % cols.length];
+    ctx.fillStyle = col; rr(ctx, x, y, hh, hh, 20); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = FD(900, hh * .5);
+    ctx.fillText(it.n ?? String(i + 1), x + hh / 2, y + hh / 2 + 2);
+    ctx.textAlign = 'left';
+    const ff = fitFont(ctx, it.t, w - hh - 60, 2, Math.min(44, hh * .3), 900);
+    const lines = ff.L, lh = ff.s * 1.08, subH = it.s ? 34 : 0;
+    const y0 = y + hh / 2 - (lines.length * lh + subH) / 2 + lh / 2;
+    ctx.fillStyle = '#fff'; lines.forEach((l, k) => ctx.fillText(l, x + hh + 30, y0 + k * lh));
+    if (it.s) { ctx.font = F(600, 27); ctx.fillStyle = '#bcd3ff'; ctx.fillText(it.s, x + hh + 30, y0 + lines.length * lh + 6); }
+    ctx.restore(); ctx.textBaseline = 'alphabetic';
+  });
+};
+G.cinema = (ctx, g, lt, box, t) => {
+  ctx.save(); rr(ctx, box.x, box.y, box.w, box.h, 26); ctx.clip();
+  let bg = ctx.createRadialGradient(box.x + box.w / 2, box.y + box.h * .45, 20, box.x + box.w / 2, box.y + box.h * .45, box.w * .8);
+  bg.addColorStop(0, '#2a1840'); bg.addColorStop(1, '#05030c'); ctx.fillStyle = bg; ctx.fillRect(box.x, box.y, box.w, box.h);
+  // focos
+  for (const [sx, ph] of [[box.x + 80, 0], [box.x + box.w - 80, 1.7]]) {
+    const ang = Math.sin(t * .9 + ph) * .35; ctx.save(); ctx.translate(sx, box.y + box.h); ctx.rotate(ang + (sx < box.x + box.w / 2 ? .25 : -.25));
+    const lg = ctx.createLinearGradient(0, 0, 0, -box.h); lg.addColorStop(0, 'rgba(255,230,160,.35)'); lg.addColorStop(1, 'rgba(255,230,160,0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(20, 0); ctx.lineTo(160, -box.h * 1.2); ctx.lineTo(-160, -box.h * 1.2); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  // tira de película
+  for (const yy of [box.y + 18, box.y + box.h - 58]) {
+    ctx.fillStyle = '#111'; ctx.fillRect(box.x, yy, box.w, 40);
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; for (let k = -1; k < 26; k++) { const xx = box.x + ((k * 48 + t * 70) % (box.w + 48)); rr(ctx, xx, yy + 10, 26, 20, 4); ctx.fill(); }
+  }
+  // bola negra 3D
+  const small = box.h < 800, p = eback(clamp(lt / .7)), R = Math.min(box.w, box.h) * (small ? .22 : .27) * p;
+  const cx = box.x + box.w / 2, cy = box.y + box.h * (small ? .36 : .44) + Math.sin(t * 2) * 6;
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * 1.08, R * .9, R * .16, 0, 0, Math.PI * 2); ctx.fill();
+  let bl = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .05, cx, cy, R);
+  bl.addColorStop(0, '#5a5a66'); bl.addColorStop(.25, '#1a1a22'); bl.addColorStop(1, '#000');
+  ctx.save(); ctx.shadowColor = 'rgba(255,200,120,.5)'; ctx.shadowBlur = 60; ctx.fillStyle = bl; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(cx - R * .38, cy - R * .45, R * .16, R * .09, -.6, 0, Math.PI * 2); ctx.fill();
+  // entradas de cine que suben
+  for (let k = 0; k < 9; k++) {
+    const ph = (t * .35 + hash(k)) % 1, x = box.x + 60 + hash(k + 3) * (box.w - 120), y = box.y + box.h - ph * box.h;
+    ctx.save(); ctx.globalAlpha = Math.sin(ph * Math.PI) * clamp(lt - .5); ctx.translate(x, y); ctx.rotate(Math.sin(t + k) * .4);
+    ctx.fillStyle = C.gold; rr(ctx, -34, -18, 68, 36, 6); ctx.fill(); ctx.fillStyle = '#7a4b00'; ctx.font = F(900, 14); ctx.textAlign = 'center'; ctx.fillText('ADMIT ONE', 0, 5); ctx.restore();
+  }
+  const a = ss(.5, .9, lt); ctx.globalAlpha = a; ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff'; ctx.font = FD(900, Math.min(76, box.w * .075)); ctx.fillText(g.title || 'LA BOLA NEGRA', cx, cy + R + (small ? 80 : 110));
+  ctx.fillStyle = C.gold; ctx.font = F(800, 30); ctx.fillText(g.sub || '', cx, cy + R + (small ? 122 : 155));
+  ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.restore();
+};
+function parcelBox(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ctx.shadowColor = 'rgba(255,211,77,.9)'; ctx.shadowBlur = 25;
+  ctx.fillStyle = '#c98a4b'; rr(ctx, -30, -24, 60, 48, 5); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.fillStyle = '#a8703a'; ctx.fillRect(-30, -24, 60, 10);
+  ctx.fillStyle = C.red; ctx.fillRect(-5, -24, 10, 48); ctx.fillRect(-30, -4, 60, 9);
+  ctx.beginPath(); ctx.ellipse(-10, -28, 10, 6, -.4, 0, Math.PI * 2); ctx.ellipse(10, -28, 10, 6, .4, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+G.parcel = (ctx, g, lt, box, t) => {
+  ctx.save(); rr(ctx, box.x, box.y, box.w, box.h, 26); ctx.clip();
+  const cx = box.x + box.w / 2, cy = box.y + box.h * .58;
+  const pr = d3.geoOrthographic().scale(box.w * .6).translate([cx, cy + box.h * .08]).rotate([40, -38]).clipAngle(90);
+  drawGlobe(ctx, pr, {});
+  const A = [-78.48, 38.03], B = [-0.13, 51.5];
+  const D = g.teaser ? .75 : 1.15, total = g.hold ? -1 : lt - .3;
+  const done = g.teaser ? Math.floor(Math.max(0, total) / D) % 4 : Math.min(4, Math.floor(Math.max(0, total) / D));
+  const k = g.teaser ? done : Math.min(3, done), prog = g.teaser || done < 4 ? clamp((total - Math.floor(Math.max(0, total) / D) * D) / D) : 1;
+  const crossings = g.teaser ? done : done;
+  for (let c = 0; c < crossings; c++) { const [a, b] = c % 2 ? [B, A] : [A, B]; arcLine(ctx, pr, a, b, 1, 'rgba(255,211,77,.45)', 4); }
+  let pos = A;
+  if (total > 0) { const [a, b] = k % 2 ? [B, A] : [A, B]; pos = arcLine(ctx, pr, a, b, done >= 4 && !g.teaser ? 1 : eio(prog), C.gold, 6) || pos; }
+  for (const [ll, name, dx] of [[A, 'Virginia (EE. UU.)', -20], [B, 'Londres', 20]]) {
+    const q = pr(ll); pulse(ctx, q[0], q[1], t, C.cyan, 10);
+    ctx.font = F(800, 30); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.strokeStyle = 'rgba(3,10,36,.9)'; ctx.lineWidth = 6; ctx.strokeText(name, q[0], q[1] + 48); ctx.fillText(name, q[0], q[1] + 48);
+  }
+  ctx.textAlign = 'left';
+  const q = pr(pos); parcelBox(ctx, q[0], q[1] - 30 + Math.sin(t * 6) * 5, box.w / 900, Math.sin(t * 3) * .15);
+  // contador de cruces
+  const n = g.teaser ? done + (prog > .5 ? 1 : 0) : Math.min(4, done + (prog > .5 ? 1 : 0));
+  ctx.textAlign = 'center';
+  if (g.teaser) {
+    const pz = 1 + .06 * Math.sin(t * 7); ctx.save(); ctx.translate(cx, box.y + box.h * .2); ctx.scale(pz, pz);
+    ctx.fillStyle = C.red; rr(ctx, -330, -95, 660, 150, 18); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = FD(900, 112); ctx.fillText('¿4 VECES?', 0, 22); ctx.restore();
+  } else {
+    ctx.fillStyle = 'rgba(3,10,36,.8)'; rr(ctx, cx - 300, box.y + 40, 600, 150, 20); ctx.fill();
+    ctx.fillStyle = '#bcd3ff'; ctx.font = F(800, 28); ctx.fillText('CRUCES DEL ATLÁNTICO', cx, box.y + 86);
+    ctx.fillStyle = C.gold; ctx.font = FD(900, 84); ctx.fillText(`${Math.max(0, Math.min(4, (g.start || 0) > 0 ? 4 : n))} / 4`, cx, box.y + 170);
+    if (g.stats) { const a = ss(.4, .8, lt); ctx.globalAlpha = a; ctx.fillStyle = C.red; rr(ctx, cx - 330, box.y + box.h - 150, 660, 100, 16); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = FD(900, 48); ctx.fillText('+30.000 km · 70 días', cx, box.y + box.h - 82); ctx.globalAlpha = 1; }
+  }
+  ctx.textAlign = 'left'; ctx.restore();
+};
+
 // ---------- cabecera animada ----------
 function drawIntro(ctx, t) {
   ctx.fillStyle = '#020820'; ctx.fillRect(0, 0, W, H);
@@ -820,7 +925,8 @@ const items = [];
 for (const c of TL.cards) items.push({ kind: 'card', t0: c.t0, card: c });
 for (const s of SEGS) items.push({ kind: s.shot, t0: s.t0, seg: s, g: s.g });
 items.sort((a, b) => a.t0 - b.t0);
-items[0].t0 = TL.cabecera;
+const CAB0 = TL.cab0 || 0;
+{ const k = items.findIndex((x) => x.t0 >= TL.cabecera - .01); if (k >= 0) items[k].t0 = TL.cabecera; }
 const END = TL.blocks.find((b) => b.tipo === 'endcard');
 items.forEach((it, i) => { it.t1 = i + 1 < items.length ? items[i + 1].t0 : END.t0; });
 // tiempo de inicio continuo de cada gráfico (mismo gid consecutivo)
@@ -829,6 +935,8 @@ const cat = (it) => it.kind === 'card' ? 'card' : it.kind === 'full' ? 'full:' +
 const WIPES = [];
 items.forEach((it, i) => { if (i > 0 && cat(it) !== cat(items[i - 1])) WIPES.push(it.t0); });
 WIPES.push(END.t0);
+for (let k = WIPES.length - 1; k >= 0; k--) if (Math.abs(WIPES[k] - TL.cabecera) < .05) WIPES.splice(k, 1);
+if (CAB0 > 0) WIPES.push(CAB0);
 const WD = .36;
 
 function camFor(it, t) {
@@ -846,7 +954,7 @@ function camFor(it, t) {
 function frame(ctx, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   ANCH = anchorState(t);
-  if (t < TL.cabecera) { drawIntro(ctx, t * 7 / TL.cabecera); return; }
+  if (t >= CAB0 && t < TL.cabecera) { drawIntro(ctx, (t - CAB0) * 7 / (TL.cabecera - CAB0)); return; }
   if (t >= END.t0) {
     drawEnd(ctx, t - END.t0, t);
     const w = (t - (END.t0 - WD / 2)) / WD; if (w < 1) wipe(ctx, w);
@@ -874,7 +982,7 @@ function frame(ctx, t) {
   }
   ticker(ctx, t, it.kind === 'card' ? 0 : ss(TL.cabecera + .3, TL.cabecera + .8, t));
   // fundido desde el destello de la cabecera
-  if (t < TL.cabecera + .35) { ctx.fillStyle = `rgba(255,255,255,${1 - ss(TL.cabecera, TL.cabecera + .35, t)})`; ctx.fillRect(0, 0, W, H); }
+  if (t >= TL.cabecera && t < TL.cabecera + .35) { ctx.fillStyle = `rgba(255,255,255,${1 - ss(TL.cabecera, TL.cabecera + .35, t)})`; ctx.fillRect(0, 0, W, H); }
   for (const tb of WIPES) { const w = (t - (tb - WD / 2)) / WD; if (w > 0 && w < 1) wipe(ctx, w); }
 }
 
@@ -886,13 +994,15 @@ if (mode === '--thumb') {
   const cv = createCanvas(W, H); const ctx = cv.getContext('2d');
   const tt = 50.0; ANCH = { ...anchorState(tt), mo: .35, sm: 1, br: .8, g: 0, bl: 0 };
   drawStudio(ctx, tt, { fx: 540, fy: 700, s: 1.55, tx: 540, ty: 1230 });
+  const EPJ = JSON.parse(fs.readFileSync(path.join(EP, 'episodio.json'), 'utf8'));
+  const chips = (EPJ.miniatura?.chips || ['OLAS DE 12 METROS', 'CIBERATAQUE A RED.ES', 'ÉBOLA: LA OMS PIDE PAZ']).map((txt, i) => [String(i + 1), txt, i % 2 ? '#1452d1' : C.red]);
+  const head = EPJ.miniatura?.titulo || ['3 NOTICIAS', 'CERO RODEOS'];
   ctx.drawImage(LOGO, 40, 110, 300, 168);
   ctx.save(); ctx.translate(540, 560); ctx.rotate(-0.05);
   ctx.fillStyle = C.red; rr(ctx, -470, -150, 940, 150, 14); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.font = FD(900, 112); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('3 NOTICIAS', 0, -72);
-  ctx.fillStyle = '#fff'; rr(ctx, -380, 12, 760, 110, 14); ctx.fill(); ctx.fillStyle = C.ink; ctx.font = FD(900, 80); ctx.fillText('CERO RODEOS', 0, 70);
+  ctx.fillStyle = '#fff'; ctx.font = FD(900, 112); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(head[0], 0, -72);
+  ctx.fillStyle = '#fff'; rr(ctx, -380, 12, 760, 110, 14); ctx.fill(); ctx.fillStyle = C.ink; ctx.font = FD(900, 80); ctx.fillText(head[1], 0, 70);
   ctx.restore();
-  const chips = [['1', 'OLAS DE 12 METROS', C.red], ['2', 'CIBERATAQUE A RED.ES', '#1452d1'], ['3', 'ÉBOLA: LA OMS PIDE PAZ', C.red]];
   chips.forEach(([n, txt, col], i) => { const y = 1430 + i * 128; ctx.fillStyle = 'rgba(3,8,30,.88)'; rr(ctx, 50, y, 980, 108, 18); ctx.fill(); ctx.fillStyle = col; rr(ctx, 50, y, 108, 108, 18); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = FD(900, 64); ctx.fillText(n, 104, y + 58); ctx.textAlign = 'left'; ctx.font = FD(900, 54); ctx.fillText(txt, 190, y + 58); });
   ctx.textAlign = 'right'; ctx.font = FD(900, 40); ctx.fillStyle = '#fff'; ctx.fillText(TL.fecha, W - 44, 160); ctx.fillStyle = C.gold; ctx.font = F(800, 28); ctx.fillText('NOTICIAS DE AYER', W - 44, 205);

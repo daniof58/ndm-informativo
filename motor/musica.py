@@ -145,13 +145,14 @@ def riser(d):
 mus = np.zeros(N)
 sfx = np.zeros(N)
 
-# ---------------- SINTONÍA DE ENTRADA (dura lo que la cabecera) ----------------
-K = tl["cabecera"] / 7.0          # la sintonía se compone sobre 7 s y se escala
-add(mus, riser(5.0 * K), 0.0, 0.25)
-add(mus, pad([50, 57, 62, 65], 7.0 * K), 0.0, 0.5)
+# ---------------- SINTONÍA DE ENTRADA (dura lo que la cabecera; puede ir tras el gancho) ----------------
+C0 = tl.get("cab0", 0.0)
+K = (tl["cabecera"] - C0) / 7.0   # la sintonía se compone sobre 7 s y se escala
+add(mus, riser(5.0 * K), C0, 0.25)
+add(mus, pad([50, 57, 62, 65], 7.0 * K), C0, 0.5)
 for i in range(64):  # arpegio a semicorcheas
-    tb = 1.0 * K + i * BEAT / 4
-    if tb >= 5.0 * K: break
+    tb = C0 + 1.0 * K + i * BEAT / 4
+    if tb >= C0 + 5.0 * K: break
     r, notes = CH[(i // 8) % 4]
     seq = notes + [notes[1] + 12]
     add(mus, pluck(midi(seq[i % 4] + 12)), tb, 0.30)
@@ -159,19 +160,21 @@ for i in range(64):  # arpegio a semicorcheas
     if i % 2 == 1: add(mus, hat(), tb, 0.25)
     if i % 8 == 4: add(mus, snare(), tb, 0.35)
     if i % 2 == 0: add(mus, lp(saw(midi(r - 12), 0.2), 500) * adsr(int(.2 * SR), .005, .1, .5, .05), tb, 0.5)
-add(mus, whoosh(0.9 * K), 4.2 * K, 0.6)
-add(sfx, boom(3.0), 5.0 * K, 1.0)                     # golpe del logotipo
-add(mus, stab([62, 65, 69, 74]), 5.0 * K, 0.9)
-add(mus, stab([62, 65, 69, 74], 1.6), 5.0 * K + 0.5, 0.5)
-add(mus, pad([50, 57, 62, 65, 69], 2.4), 5.0 * K, 0.5)
+add(mus, whoosh(0.9 * K), C0 + 4.2 * K, 0.6)
+add(sfx, boom(3.0), C0 + 5.0 * K, 1.0)                     # golpe del logotipo
+add(mus, stab([62, 65, 69, 74]), C0 + 5.0 * K, 0.9)
+add(mus, stab([62, 65, 69, 74], 1.6), C0 + 5.0 * K + 0.5, 0.5)
+add(mus, pad([50, 57, 62, 65, 69], 2.4), C0 + 5.0 * K, 0.5)
 for k in range(5):
-    add(sfx, blip(1400 + 300 * k), (1.6 + k * 0.45) * K, 0.12)   # pips digitales (ciudades)
-add(sfx, whoosh(0.5), 6.5 * K, 0.5)
+    add(sfx, blip(1400 + 300 * k), C0 + (1.6 + k * 0.45) * K, 0.12)   # pips digitales (ciudades)
+add(sfx, whoosh(0.5), C0 + 6.5 * K, 0.5)
+if C0 > 0:
+    add(sfx, whoosh(0.5), C0 - 0.3, 0.5)
 
 # ---------------- CAMA MUSICAL DURANTE EL INFORMATIVO ----------------
 end_t = [b for b in tl["blocks"] if b["tipo"] == "endcard"][0]["t0"]
 bed = np.zeros(N)
-t0 = tl["cabecera"]
+t0 = 0.0
 i = 0
 while True:
     tb = t0 + i * BEAT / 2
@@ -185,7 +188,14 @@ while True:
         add(bed, pad(notes, BEAT * 4.2), tb, 0.35)
         add(bed, kick(), tb, 0.25)
     i += 1
-mus += bed * 0.55
+gate = np.ones(N)
+if C0 > 0:  # la cama suena durante el gancho y calla durante la sintonía
+    g0, g1 = int((C0 - 0.15) * SR), int(tl["cabecera"] * SR)
+    gate[g0:g1] = 0
+    gate = np.convolve(gate, np.ones(4800) / 4800, mode="same")
+else:
+    gate[: int(tl["cabecera"] * SR)] = 0
+mus += bed * 0.55 * gate
 
 # ---------------- RÁFAGAS, TITULARES Y TRANSICIONES ----------------
 for c in tl["cards"]:

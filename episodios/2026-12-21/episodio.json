@@ -1,0 +1,295 @@
+{
+ "fecha_noticias": "2026-12-21",
+ "fecha_publicacion": "2026-12-22",
+ "etiqueta_fecha": "MAR 22 DIC 2026",
+ "etiqueta_ayer": "LO QUE PASÓ AYER · LUN 21/12",
+ "ticker": [
+  "Un pueblo australiano de 13 habitantes presume del matamoscas más grande del mundo",
+  "Miles de Papás Noel corren por las calles de Grecia, España y Portugal",
+  "Chihuahuas protagonizan una pastorela navideña en Ciudad de México",
+  "El cine español bate su récord histórico de taquilla en 2026"
+ ],
+ "bloques": [
+  {
+   "id": "gancho",
+   "frases": [
+    {
+     "say": "Un regalo de Navidad ha cruzado el Atlántico cuatro veces… y todavía no ha llegado. Quédate, que te lo cuento al final.",
+     "sub": "Un regalo de Navidad ha cruzado el Atlántico 4 veces… y todavía no ha llegado. Quédate, que te lo cuento al final.",
+     "shot": "full",
+     "g": {
+      "gid": "teaser",
+      "type": "parcel",
+      "teaser": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "cabecera",
+   "tipo": "cabecera"
+  },
+  {
+   "id": "saludo",
+   "frases": [
+    {
+     "say": "¡Muy buenas! Esto es Noticias del Mundo: tres noticias, cero rodeos.",
+     "shot": "anchor",
+     "gesto": 1
+    },
+    {
+     "say": "¡Vamos al lío!",
+     "shot": "close",
+     "humor": 1
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "num": 1,
+   "card": {
+    "kicker": "ESPAÑA · CINE",
+    "title": "LA BOLA NEGRA ARRASA: MÁS DE 6 MILLONES DE ESPECTADORES"
+   },
+   "lower": {
+    "tag": "ESPAÑA",
+    "text": "«La bola negra», la película del año"
+   },
+   "frases": [
+    {
+     "say": "Empezamos con el fenómeno del año: La bola negra, la película de Los Javis, ya supera los seis millones de espectadores.",
+     "sub": "Empezamos con el fenómeno del año: «La bola negra», la película de Los Javis, ya supera los 6 millones de espectadores.",
+     "shot": "split",
+     "g": {
+      "gid": "cine",
+      "type": "cinema",
+      "title": "LA BOLA NEGRA",
+      "sub": "Javier Calvo y Javier Ambrossi"
+     }
+    },
+    {
+     "say": "Lleva más de cuarenta y un millones de euros, y ya es la tercera película española más taquillera de la historia.",
+     "sub": "Lleva más de 41 millones de euros y ya es la 3ª película española más taquillera de la historia.",
+     "shot": "full",
+     "g": {
+      "gid": "stats1",
+      "type": "stats",
+      "title": "UN FENÓMENO DE TAQUILLA",
+      "src": "Fuente: Rentrak Spain / BoxOffice",
+      "items": [
+       {
+        "v": 6,
+        "u": "M",
+        "l": "espectadores"
+       },
+       {
+        "v": 41.5,
+        "d": 1,
+        "u": "M€",
+        "l": "recaudados"
+       },
+       {
+        "v": 3,
+        "u": "ª",
+        "l": "más taquillera del cine español"
+       },
+       {
+        "v": 133,
+        "u": "M€",
+        "l": "récord del cine español en 2026"
+       }
+      ]
+     }
+    },
+    {
+     "say": "Y lo más curioso: hay gente que repite para buscar detalles ocultos.",
+     "shot": "close",
+     "gesto": 1
+    },
+    {
+     "say": "Si la has visto tres veces, tranquilo: no eres el único.",
+     "shot": "anchor",
+     "humor": 1
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "num": 2,
+   "card": {
+    "kicker": "ESPAÑA · MADRID",
+    "title": "LAS RAREZAS DE LOS REYES: ¡HASTA UNA ARMADURA PARA PERRO!"
+   },
+   "lower": {
+    "tag": "MADRID",
+    "text": "«Insólitas maravillas», en las Colecciones Reales"
+   },
+   "frases": [
+    {
+     "say": "Seguimos en Madrid, donde los reyes de España guardaban cosas muy, muy raras.",
+     "shot": "split",
+     "g": {
+      "gid": "mapa2",
+      "type": "spainmap",
+      "region": "13",
+      "label": "MADRID",
+      "sub": "Galería de las Colecciones Reales",
+      "cities": [
+       "Madrid"
+      ]
+     }
+    },
+    {
+     "say": "La exposición Insólitas maravillas reúne más de trescientas piezas: desde las quijadas de un cachalote, hasta una armadura… para el perro de Carlos Quinto.",
+     "sub": "La exposición «Insólitas maravillas» reúne más de 300 piezas: desde las quijadas de un cachalote, hasta una armadura… para el perro de Carlos V.",
+     "shot": "full",
+     "g": {
+      "gid": "rarezas",
+      "type": "list",
+      "title": "INSÓLITAS MARAVILLAS",
+      "src": "338 piezas · Fuente: EFE / Europa Press",
+      "step": 0.8,
+      "items": [
+       {
+        "t": "Quijadas de un cachalote",
+        "s": "Varado en la Albufera en 1575"
+       },
+       {
+        "t": "Códice persa",
+        "s": "Siglo XV"
+       },
+       {
+        "t": "Escudo de plumas mexicano",
+        "s": "Finales del siglo XVI"
+       },
+       {
+        "t": "Armadura para perro",
+        "s": "Del emperador Carlos V"
+       }
+      ]
+     }
+    },
+    {
+     "say": "Sí, has oído bien: el perro del emperador iba blindado.",
+     "shot": "close",
+     "humor": 1,
+     "gesto": 1
+    },
+    {
+     "say": "Y ojo: la entrada es gratis hoy y mañana.",
+     "shot": "split",
+     "g": {
+      "gid": "info",
+      "type": "list",
+      "title": "SI QUIERES IR",
+      "step": 0.3,
+      "items": [
+       {
+        "n": "€",
+        "t": "GRATIS: 22 y 23 de diciembre",
+        "s": "Después, 8 € la exposición"
+       },
+       {
+        "n": "⏳",
+        "t": "Hasta el 28 de marzo de 2027",
+        "s": "Galería de las Colecciones Reales"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "num": 3,
+   "card": {
+    "kicker": "INTERNACIONAL · EE. UU. – REINO UNIDO",
+    "title": "EL PAQUETE QUE CRUZÓ 4 VECES EL ATLÁNTICO"
+   },
+   "lower": {
+    "tag": "EE. UU. → R. UNIDO",
+    "text": "Un regalo perdido en el Atlántico"
+   },
+   "frases": [
+    {
+     "say": "Y la prometida: una familia de Virginia envió en octubre un paquete a su hijo, que pasa su primera Navidad en Reino Unido.",
+     "shot": "split",
+     "g": {
+      "gid": "p1",
+      "type": "parcel",
+      "hold": 1
+     }
+    },
+    {
+     "say": "El paquete llegó a Londres… y volvió. Y otra vez. Cuatro cruces del Atlántico, y más de treinta mil kilómetros en setenta días.",
+     "sub": "El paquete llegó a Londres… y volvió. Y otra vez. 4 cruces del Atlántico y más de 30.000 km en 70 días.",
+     "shot": "full",
+     "g": {
+      "gid": "p2",
+      "type": "parcel",
+      "stats": 1
+     }
+    },
+    {
+     "say": "Dentro iban su jersey favorito, adornos de cuando era niño… y pelo del gato de la familia.",
+     "shot": "full",
+     "g": {
+      "gid": "dentro",
+      "type": "list",
+      "title": "QUÉ HAY DENTRO",
+      "step": 0.9,
+      "items": [
+       {
+        "t": "Su jersey favorito"
+       },
+       {
+        "t": "Adornos navideños de su infancia"
+       },
+       {
+        "t": "Pelo del gato de la familia"
+       }
+      ]
+     }
+    },
+    {
+     "say": "Correos de Estados Unidos dice que no sabe por qué no se entregó.",
+     "sub": "Correos de EE. UU. (USPS) dice que no sabe por qué no se entregó.",
+     "shot": "anchor",
+     "gesto": 1
+    },
+    {
+     "say": "Papá Noel, si nos ves: aquí tienes trabajo.",
+     "shot": "close",
+     "humor": 1,
+     "gesto": 1
+    }
+   ]
+  },
+  {
+   "id": "despedida",
+   "frases": [
+    {
+     "say": "Y hasta aquí las noticias. Suscríbete: ¡mañana volvemos, porque el mundo no descansa!",
+     "shot": "anchor",
+     "humor": 1,
+     "gesto": 1
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "tipo": "endcard"
+  }
+ ],
+ "miniatura": {
+  "titulo": [
+   "¡4 VECES!",
+   "Y NO LLEGA"
+  ],
+  "chips": [
+   "LA BOLA NEGRA: 6 MILLONES",
+   "ARMADURA... ¡PARA PERRO!",
+   "EL PAQUETE PERDIDO"
+  ]
+ }
+}

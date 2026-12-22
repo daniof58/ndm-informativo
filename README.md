@@ -70,3 +70,8 @@ Planos (`shot`): `anchor` (general), `close` (primer plano), `split` (gráfico a
 - Python (`.venv-voz`): `chatterbox-tts`, `faster-whisper`, `librosa`, `setuptools<81`. Hay que exportar `HF_HUB_DISABLE_XET=1` (el propio script lo hace).
 - Node 22: `@napi-rs/canvas`, `d3-geo`, `topojson-client`, `world-atlas`, `es-atlas`, `d3-composite-projections`.
 - `ffmpeg` y las fuentes Inter / Inter Display instaladas en el sistema.
+
+
+### Gancho antes de la cabecera
+Si el primer bloque de `episodio.json` es un bloque de frases (p. ej. `"id": "gancho"`) colocado antes de `{"tipo": "cabecera"}`, se locuta primero y la sintonía arranca después (la marca `cab0` del timeline). Los textos de la miniatura van en `"miniatura": {"titulo": [..2..], "chips": [..3..]}`.
+Gráficos nuevos: `cinema`, `list` (items `{t, s?, n?}`), `parcel` (`teaser`, `hold`, `stats`). En `spainmap`: `cities: [...]` y `waves: 1`.
