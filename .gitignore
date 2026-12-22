@@ -8,3 +8,5 @@ motor/voces/*.onnx.json
 episodios/*/build/
 episodios/*/*.mp4
 __pycache__/
+especiales/*/build/
+especiales/*/*.mp4
