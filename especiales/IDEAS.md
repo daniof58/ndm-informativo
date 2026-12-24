@@ -27,3 +27,25 @@
    encoge cada vez que la vence; al final cabe en un bote.
 3. **EL MÓVIL ATACA**: el móvil gigante con tentáculos de notificaciones intenta atraparlo mientras estudia; acaba metido en un cajón.
 4. **COMODIDAD vs DISCIPLINA en versión española**: el sofá, la siesta, la tele, la nevera; con el vecino de siempre como cameo.
+
+## Ref. C — recopilación de mini-escenas de SimplyAnimated (sonido: FUNK UNIVERSO instrumental, super slowed)
+Estilo minimalista: blanco y negro, foco de luz, una frase corta arriba. Cada escena dura unos 6–8 s y es una comparación visual:
+- «Una multitud no es una dirección»: un bloque enorme de monigotes quietos; uno sale solo por un camino iluminado hacia un árbol con luz.
+- «Tengo que ganar vs necesito ganar»: dos corredores en una pista (con estelas rojas de trayectoria); uno se cae y el otro sigue.
+- «Los números no siempre ganan»: un balancín con uno solo en un lado y diez en el otro… y gana el de uno.
+- «Trabajo duro vs trabajo inteligente» (pantalla partida): arriba empuja un bloque enorme; abajo se le enciende la bombilla,
+  construye un carro y mueve muchos bloques a la vez.
+- «No aprender de los errores vs aprender» (pantalla partida): los dos clavan clavos; uno sigue fallando y el otro mejora.
+
+### Lo que funciona
+- Formato de recopilación: varias lecciones de 6–8 s en un solo short, así siempre pasa algo nuevo.
+- Pantalla partida, arriba contra abajo: la comparación se entiende sin texto.
+- Estética muy sencilla (blanco y negro con un acento rojo o dorado): rápida de producir y elegante.
+
+### Ideas propias con este formato
+- «LECCIONES EN 5 SEGUNDOS»: 4–5 mini-escenas en un short, por ejemplo:
+  - «Excusa vs acción»: los dos ante un muro; uno se sienta a quejarse y el otro empieza a poner ladrillos para hacer una escalera.
+  - «Copiar vs crear»: uno calca el dibujo del de al lado; el otro hace el suyo y al final todos le copian a él.
+  - «Rápido vs constante»: la liebre y la tortuga en versión monigote, en una cinta de correr.
+  - «Gastar vs ahorrar»: una hucha que crece frente a una montaña de cajas de compras online.
+  - «Pedir permiso vs pedir perdón»: uno espera en la puerta y el otro entra y abre la fiesta.
