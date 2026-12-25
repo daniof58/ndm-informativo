@@ -11,8 +11,8 @@ const W = 1080, H = 1920, FPS = 30;
 const OUT = path.resolve(process.argv[2] || '.');
 const argv = process.argv.slice(3);
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
-const BPM = +opt('--bpm', 112.35), B = 60 / BPM;
-const TOTAL = 68, DUR = TOTAL * B, NF = Math.ceil(DUR * FPS);
+const BPM = +opt('--bpm', 110), B = 60 / BPM;
+const TOTAL = 53, DUR = TOTAL * B, NF = Math.ceil(DUR * FPS);
 fs.mkdirSync(OUT, { recursive: true });
 
 // ---------- utilidades ----------
@@ -108,16 +108,16 @@ const mix = (c1, c2, t) => c1.map((v, i) => Math.round(v + (c2[i] - v) * Math.ma
 const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 // ---------- guion ----------
 const CREW = [
-  { n: 'MOTIVACIÓN', x: -375, c: [255, 210, 63], out: 8, say: '¡ME ABURRO!' },
-  { n: 'AMIGOS', x: -225, c: [63, 180, 255], out: 29, say: '¡TENEMOS PLAN!' },
-  { n: 'PACIENCIA', x: -90, c: [255, 138, 63], out: 40, say: '¿CUÁNTO FALTA?' },
+  { n: 'MOTIVACIÓN', x: -375, c: [255, 210, 63], out: 13, say: '¡ME ABURRO!' },
+  { n: 'AMIGOS', x: -225, c: [63, 180, 255], out: 22.5, say: '¡TENEMOS PLAN!' },
+  { n: 'PACIENCIA', x: -90, c: [255, 138, 63], out: 25.3, say: '¿CUÁNTO FALTA?' },
   { n: 'DISCIPLINA', x: 90, c: [255, 59, 78], out: 999 },
-  { n: 'TALENTO', x: 225, c: [63, 224, 107], out: 23, say: 'ESTO CUESTA…' },
-  { n: 'SUERTE', x: 375, c: [180, 107, 255], out: 16, say: 'HOY NO TOCA.' },
+  { n: 'TALENTO', x: 225, c: [63, 224, 107], out: 19.5, say: 'ESTO CUESTA…' },
+  { n: 'SUERTE', x: 375, c: [180, 107, 255], out: 16.5, say: 'HOY NO TOCA.' },
 ];
 const DIS = 3, GOLDC = [255, 207, 90];
-const PHR = [[0, 'TODOS AGUANTAN EL TECHO.'], [4, 'AL PRINCIPIO.'], [8, 'LA MOTIVACIÓN SE VA LA PRIMERA.'], [16, 'LA SUERTE NO SIEMPRE ESTÁ.'], [23, 'EL TALENTO SOLO NO AGUANTA.'], [29, 'LOS AMIGOS TIENEN SU VIDA.'], [34.5, 'LA PACIENCIA SE AGOTA.'], [41, 'CUANDO TODOS SE VAN…'], [48, '…LA DISCIPLINA SE QUEDA.', 1], [56, 'Y CUANDO YA ESTÁ HECHO…'], [58.5, '…VUELVEN TODOS.']];
-const RET = 56; // vuelven
+const PHR = [[0, 'TODOS AGUANTAN EL TECHO.'], [6, 'AL PRINCIPIO, TODOS.'], [13, 'LA MOTIVACIÓN SE VA LA PRIMERA.'], [16.5, 'LA SUERTE NO SIEMPRE ESTÁ.'], [19.5, 'EL TALENTO SOLO NO AGUANTA.'], [22.5, 'LOS AMIGOS TIENEN SU VIDA.'], [25.3, 'CUANDO TODOS SE VAN…'], [29, '…LA DISCIPLINA SE QUEDA.', 1], [38, 'Y CUANDO YA ESTÁ HECHO…'], [42.5, '…VUELVEN TODOS.']];
+const RET = 40; // vuelven
 const remaining = (bt) => CREW.filter((m) => bt < m.out).length;
 function slabY(bt) {
   if (bt < 1) return lerp(-900, -300, ein(clamp(bt)));
@@ -126,11 +126,11 @@ function slabY(bt) {
   const prev = { 5: -300, 4: -292, 3: -276, 2: -266, 1: -256 }[n] ?? lvl;
   let y = lastOut ? lerp(prev, lvl, eout(clamp((bt - lastOut) / .35))) : lvl;
   if (bt >= 1 && bt < 1.5) y += 14 * Math.sin((bt - 1) * Math.PI * 2) * (1.5 - bt);
-  if (bt >= 41 && bt < 48) y = lerp(-242, -226, ss(41, 47.5, bt));
-  if (bt >= 48) y = lerp(-226, -334, eout(clamp((bt - 48) / 1)));
+  if (bt >= 25.3 && bt < 29) y = lerp(-242, -226, ss(25.6, 28.8, bt));
+  if (bt >= 29) y = lerp(-226, -334, eout(clamp((bt - 29) / 1)));
   return y;
 }
-const shattered = (bt) => bt >= 49;
+const shattered = (bt) => bt >= 30;
 
 // ---------- figuras neón ----------
 function neon(ctx, J, c, o = {}) {
@@ -163,18 +163,18 @@ function slab(ctx, bt, t) {
   let g = ctx.createLinearGradient(0, top, 0, sbS); g.addColorStop(0, '#2b2420'); g.addColorStop(1, '#4a3c33'); ctx.fillStyle = g; ctx.fillRect(-20, top, W + 40, sbS - top);
   ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 3; for (let k = 0; k < 16; k++) { const x = hash(k * 5.3) * W, y = top + hash(k * 2.9) * (sbS - top); ctx.beginPath(); ctx.ellipse(x, y, 60 + hash(k) * 70, 30 + hash(k * 9) * 30, 0, 0, Math.PI * 2); ctx.stroke(); }
   ctx.fillStyle = '#1b1512'; ctx.fillRect(-20, sbS - 22, W + 40, 22); ctx.fillStyle = 'rgba(255,170,90,.25)'; ctx.fillRect(-20, sbS - 24, W + 40, 3);
-  const n = Math.floor(lerp(3, 18, clamp(bt / 47))); const off = sbS - toS([0, -300])[1];
-  ctx.save(); ctx.beginPath(); ctx.rect(-20, top, W + 40, sbS - top - 22); ctx.clip(); ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(255,150,60,.9)'; ctx.shadowBlur = 14; ctx.strokeStyle = bt >= 48 ? 'rgba(255,230,160,.95)' : 'rgba(255,170,90,.85)'; ctx.lineWidth = bt >= 41 ? 3.5 : 2.5;
+  const n = Math.floor(lerp(3, 18, clamp(bt / 28))); const off = sbS - toS([0, -300])[1];
+  ctx.save(); ctx.beginPath(); ctx.rect(-20, top, W + 40, sbS - top - 22); ctx.clip(); ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(255,150,60,.9)'; ctx.shadowBlur = 14; ctx.strokeStyle = bt >= 29 ? 'rgba(255,230,160,.95)' : 'rgba(255,170,90,.85)'; ctx.lineWidth = bt >= 25.3 ? 3.5 : 2.5;
   for (let k = 0; k < n; k++) { const p = CRACKS[k]; ctx.beginPath(); p.forEach((q, i) => i ? ctx.lineTo(q[0], q[1] + off - 0 + (top - 300 + 300) * 0) : ctx.moveTo(q[0], q[1] + off)); ctx.stroke(); }
   ctx.restore();
 }
 function shards(ctx, bt) {
-  const d = (bt - 49) * B; if (d < 0 || d > 1.6) return; const sbS = toS([0, -334])[1], top = sbS - 900;
+  const d = (bt - 30) * B; if (d < 0 || d > 1.6) return; const sbS = toS([0, -334])[1], top = sbS - 900;
   for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const k = i * 4 + j, cx = (i + .5) * W / 6, cy = top + (j + .5) * 225, vx = (cx - W / 2) * 1.6 + (hash(k) - .5) * 400, vy = -900 - hash(k * 3) * 700;
     ctx.save(); ctx.globalAlpha = clamp(1.6 - d); ctx.translate(cx + vx * d, cy + vy * d + 1600 * d * d); ctx.rotate((hash(k * 7) - .5) * 8 * d); ctx.fillStyle = j % 2 ? '#4a3c33' : '#3a302a'; ctx.strokeStyle = 'rgba(255,190,110,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-90, -70); ctx.lineTo(80 + hash(k) * 20, -78); ctx.lineTo(92, 66); ctx.lineTo(-70 - hash(k * 2) * 20, 80); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
 }
 function backdrop(ctx, bt, t) {
-  const sun = ss(48.8, 50.5, bt), gy = toS([0, 0])[1];
+  const sun = ss(29.8, 31.5, bt), gy = toS([0, 0])[1];
   let g = ctx.createLinearGradient(0, 0, 0, gy); g.addColorStop(0, rgb(mix([18, 14, 16], [255, 140, 70], sun))); g.addColorStop(1, rgb(mix([40, 26, 22], [255, 210, 140], sun))); ctx.fillStyle = g; ctx.fillRect(0, 0, W, gy);
   if (sun > 0) { const q = [W / 2, gy - 120]; g = ctx.createRadialGradient(q[0], q[1], 20, q[0], q[1], 700); g.addColorStop(0, `rgba(255,250,220,${sun})`); g.addColorStop(.2, `rgba(255,220,150,${.6 * sun})`); g.addColorStop(1, 'rgba(255,200,120,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, gy);
     ctx.fillStyle = rgb(mix([40, 26, 22], [120, 60, 40], sun), sun); ctx.beginPath(); ctx.moveTo(0, gy); for (let x = 0; x <= W; x += 60) ctx.lineTo(x, gy - 60 - 50 * hash(x * .37)); ctx.lineTo(W, gy); ctx.fill(); }
@@ -182,7 +182,7 @@ function backdrop(ctx, bt, t) {
   ctx.fillStyle = 'rgba(255,170,90,.25)'; ctx.fillRect(0, gy - 1, W, 2);
 }
 function goal(ctx, bt, t) {
-  const up = bt >= 50 ? eback(clamp((bt - 50) / .6)) : 0, q = toS([0, -40 - 70 * up]), z = CAM.z * (1 + .5 * up);
+  const up = bt >= 31 ? eback(clamp((bt - 31) / .6)) : 0, q = toS([0, -40 - 70 * up]), z = CAM.z * (1 + .5 * up);
   const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], 110 * z); g.addColorStop(0, 'rgba(255,220,120,.55)'); g.addColorStop(1, 'rgba(255,220,120,0)'); ctx.fillStyle = g; ctx.fillRect(q[0] - 120 * z, q[1] - 120 * z, 240 * z, 240 * z);
   star(ctx, q[0], q[1], 34 * z * (1 + .06 * Math.sin(t * 6)), 1, GOLD);
   ctx.save(); ctx.font = F(800, Math.round(22 * (1 + .4 * up))); ctx.letterSpacing = '3px'; ctx.textAlign = 'center'; ctx.fillStyle = GOLD; ctx.shadowColor = '#000'; ctx.shadowBlur = 6; ctx.fillText('TU META', q[0], q[1] - 46 * z); ctx.restore();
@@ -192,14 +192,14 @@ function goal(ctx, bt, t) {
 const P0 = { top: 470 };
 function frame(ctx, t) {
   const bt = t / B;
-  let sx = 0, sy = 0; const hits = [1, ...CREW.map((m) => m.out).filter((k) => k < 99), 49];
-  for (const k of hits) { const d = (bt - k) * B; const big = k === 16 || k === 49 || k === 1; if (d >= 0 && d < .45) { const e = (1 - d / .45) * (big ? 22 : 9); sx += Math.sin(d * 97) * e; sy += Math.cos(d * 83) * e; } }
-  if (bt >= 41 && bt < 48) { sx += Math.sin(t * 60) * 3 * ss(41, 47.5, bt); }
+  let sx = 0, sy = 0; const hits = [1, ...CREW.map((m) => m.out).filter((k) => k < 99), 30];
+  for (const k of hits) { const d = (bt - k) * B; const big = k === 25.3 || k === 30 || k === 1; if (d >= 0 && d < .45) { const e = (1 - d / .45) * (big ? 22 : 9); sx += Math.sin(d * 97) * e; sy += Math.cos(d * 83) * e; } }
+  if (bt >= 25.3 && bt < 29) { sx += Math.sin(t * 60) * 3 * ss(25.3, 28.8, bt); }
   // cámara: centra a los que quedan y se acerca
   const hold = CREW.filter((m) => bt < m.out + .6), mx = hold.reduce((s, m) => s + m.x, 0) / Math.max(1, hold.length);
   const zT = [1.25, 1.8, 1.7, 1.6, 1.5, 1.4, 1.25][remaining(bt)] || 1.25;
   let cx = lerp(0, mx, .8), z = zT;
-  if (bt >= 48) { cx = lerp(mx * .8, 40, ss(50, 52, bt)); z = lerp(1.8, 1.35, ss(49, 51, bt)); }
+  if (bt >= 29) { cx = lerp(mx * .8, 40, ss(31, 33, bt)); z = lerp(1.8, 1.35, ss(30, 32, bt)); }
   if (bt >= RET) { cx = lerp(40, 0, ss(RET, RET + 2, bt)); z = lerp(1.35, 1.1, ss(RET, RET + 2, bt)); }
   CAM = { cx: cx - sx / z, z, gy: 1560 + sy };
   backdrop(ctx, bt, t);
@@ -211,11 +211,11 @@ function frame(ctx, t) {
     let J, o = { dir: 1 }, a = 1, col = m.c;
     const strain = clamp((sb + 300) / 70) + (remaining(bt) <= 2 ? .3 : 0);
     if (i === DIS) {
-      const gold = ss(48, 48.4, bt); col = mix(m.c, GOLDC, gold); o.glow = 1 + gold * 1.4 + (bt >= 41 && bt < 48 ? .3 : 0);
-      if (bt < 49.2) { J = holdJ(m.x, sb, t, i, clamp((bt - 30) / 17)); o.strain = bt >= 48 ? 0 : clamp((bt - 30) / 14); o.angry = bt >= 46; }
-      else if (bt < 53) J = figure({ x: m.x, front: [62, -76], back: [-62, -76], jump: 30 * Math.abs(Math.sin(Math.PI * (bt - 49.2))) });
+      const gold = ss(29, 29.4, bt); col = mix(m.c, GOLDC, gold); o.glow = 1 + gold * 1.4 + (bt >= 25.3 && bt < 29 ? .3 : 0);
+      if (bt < 30.2) { J = holdJ(m.x, sb, t, i, clamp((bt - 16) / 12)); o.strain = bt >= 29 ? 0 : clamp((bt - 17) / 10); o.angry = bt >= 27; }
+      else if (bt < 34) J = figure({ x: m.x, front: [62, -76], back: [-62, -76], jump: 30 * Math.abs(Math.sin(Math.PI * (bt - 30.2))) });
       else J = figure({ x: m.x, front: [40, 40], back: [-40, 40], lean: -2 });
-      if (bt >= 53) o.happy = 1;
+      if (bt >= 34) o.happy = 1;
     } else if (bt < m.out) { J = holdJ(m.x, sb, t, i, clamp(strain)); o.strain = clamp((bt - m.out + 6) / 8) * .8; }
     else if (bt < RET) { const u = bt - m.out, dir = m.x < 0 ? -1 : 1; if (u > 3) return; J = figure({ x: m.x + dir * (u < .3 ? 0 : (u - .3) * 300), walk: u * Math.PI * 3, stride: 40, lean: 16 * dir, front: [40 * dir, -60 + 20 * Math.sin(u * 20)], back: [-30 * dir, -70] }); if (dir < 0) J = mapJ(J, (p) => [2 * J.hip[0] - p[0], p[1]]); o.dir = dir; }
     else { const u = clamp((bt - RET) / 1.6), dir = m.x < 0 ? -1 : 1; const x = lerp(m.x + dir * 700, m.x * 1.05, eout(u)); J = figure({ x, walk: u < 1 ? bt * Math.PI * 2 : null, front: u < 1 ? [24, 60] : [30, 20], back: [-18, 94], lean: u < 1 ? -8 * dir : 4 }); if (dir > 0) J = mapJ(J, (p) => [2 * J.hip[0] - p[0], p[1]]); o.dir = -dir; o.happy = bt > 59; }
@@ -231,15 +231,15 @@ function frame(ctx, t) {
   // polvo al recibir peso
   for (const k of hits.filter((k) => k < 49)) { const d = (bt - k) * B; if (d >= 0 && d < .8) { const y = toS([0, sb])[1]; ctx.fillStyle = `rgba(200,170,140,${.5 * (1 - d / .8)})`; for (let s = 0; s < 14; s++) { const x = hash(s + k) * W; ctx.beginPath(); ctx.arc(x + (hash(s * 3) - .5) * 200 * d, y + 10 + 120 * d * hash(s * 5), 8 + 20 * d, 0, Math.PI * 2); ctx.fill(); } } }
   // bocadillos
-  CREW.forEach((m, i) => { if (!m.say || !heads[i]) return; const b0 = m.out - 2.6; bubble(ctx, heads[i], m.say, ss(b0, b0 + .3, bt) * (1 - ss(m.out + .8, m.out + 1.2, bt)), P0, m.x < 0 ? 1 : -1); });
-  if (heads[0] && bt >= RET + 1.6) bubble(ctx, heads[0], '¿YA ESTÁ? ¡QUÉ FÁCIL!', ss(RET + 1.6, RET + 1.9, bt) * (1 - ss(59.4, 59.8, bt)), P0, 1);
-  if (heads[DIS]) { if (bt >= 44 && bt < 47.8) bubble(ctx, heads[DIS], 'NO… ME… RINDO.', ss(44, 44.3, bt) * (1 - ss(47.5, 47.8, bt)), P0, -1); if (bt >= 59.8 && bt < 62) bubble(ctx, heads[DIS], '…CLARO.', ss(59.8, 60.1, bt) * (1 - ss(61.6, 62, bt)), P0, -1); }
+  CREW.forEach((m, i) => { if (!m.say || !heads[i]) return; const b0 = m.out - 2.4; bubble(ctx, heads[i], m.say, ss(b0, b0 + .3, bt) * (1 - ss(m.out + .5, m.out + .8, bt)), P0, m.x < 0 ? 1 : -1); });
+  if (heads[0] && bt >= RET + 1.6) bubble(ctx, heads[0], '¿YA ESTÁ? ¡QUÉ FÁCIL!', ss(RET + 1.6, RET + 1.9, bt) * (1 - ss(43.4, 43.8, bt)), P0, 1);
+  if (heads[DIS]) { if (bt >= 26.3 && bt < 28.9) bubble(ctx, heads[DIS], 'NO… ME… RINDO.', ss(26.3, 26.6, bt) * (1 - ss(28.6, 28.9, bt)), P0, -1); if (bt >= 43.8 && bt < 46.5) bubble(ctx, heads[DIS], '…CLARO.', ss(43.8, 44.1, bt) * (1 - ss(46.1, 46.5, bt)), P0, -1); }
   if (bt < 2.5) pop(ctx, '¡CRAAACK!', [W / 2, 640], (bt - .2) * B, 72, '#ffb36b', -.06, 1);
-  if (bt >= 16 && bt < 17.5) pop(ctx, '¡CRUNCH!', [W / 2 + 140, 700], (bt - 16) * B, 60, '#ffb36b', .06, .9);
+  if (bt >= 25.3 && bt < 26.8) pop(ctx, '¡CRUNCH!', [W / 2 + 140, 700], (bt - 25.3) * B, 60, '#ffb36b', .06, .9);
   // modo disciplina
-  if (bt >= 48) { const d = (bt - 48) * B, hq = heads[DIS] || [W / 2, 900]; for (let r = 0; r < 3; r++) { const rr2 = (d - r * .12) * 1400; if (rr2 > 0 && d < 1.2) { ctx.strokeStyle = `rgba(255,214,110,${clamp(1 - d / 1.2)})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(hq[0], hq[1] + 60, rr2, 0, Math.PI * 2); ctx.stroke(); } } pop(ctx, '¡MODO DISCIPLINA!', [W / 2, 560], d, 70, GOLD, -.05, 1.8); }
-  if (bt >= 50) { confetti(ctx, { top: 0, h: H }, (bt - 50) * B, 7); for (let k = 0; k < 8; k++) sparkle(ctx, (heads[DIS] || [0, 0])[0] + Math.cos(t * 2 + k) * 120, (heads[DIS] || [0, 0])[1] + 80 + Math.sin(t * 3 + k * 2) * 110, 12, .6 + .4 * Math.sin(t * 8 + k)); }
-  for (const k of [1, 16, 49]) { const d = (bt - k) * B; if (d >= 0 && d < .2) { ctx.fillStyle = `rgba(255,240,220,${(k === 49 ? .9 : .5) * (1 - d / .2)})`; ctx.fillRect(0, 0, W, H); } }
+  if (bt >= 29) { const d = (bt - 29) * B, hq = heads[DIS] || [W / 2, 900]; for (let r = 0; r < 3; r++) { const rr2 = (d - r * .12) * 1400; if (rr2 > 0 && d < 1.2) { ctx.strokeStyle = `rgba(255,214,110,${clamp(1 - d / 1.2)})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(hq[0], hq[1] + 60, rr2, 0, Math.PI * 2); ctx.stroke(); } } pop(ctx, '¡MODO DISCIPLINA!', [W / 2, 560], d, 70, GOLD, -.05, 1.8); }
+  if (bt >= 31) { confetti(ctx, { top: 0, h: H }, (bt - 31) * B, 7); for (let k = 0; k < 8; k++) sparkle(ctx, (heads[DIS] || [0, 0])[0] + Math.cos(t * 2 + k) * 120, (heads[DIS] || [0, 0])[1] + 80 + Math.sin(t * 3 + k * 2) * 110, 12, .6 + .4 * Math.sin(t * 8 + k)); }
+  for (const k of [1, 29, 30]) { const d = (bt - k) * B; if (d >= 0 && d < .2) { ctx.fillStyle = `rgba(255,240,220,${(k === 30 ? .9 : .5) * (1 - d / .2)})`; ctx.fillRect(0, 0, W, H); } }
   let g = ctx.createRadialGradient(W / 2, H * .55, H * .3, W / 2, H * .55, H * .8); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   hud(ctx, bt, t);
   const fo = ss(TOTAL - 1.2, TOTAL, bt); if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
@@ -247,12 +247,12 @@ function frame(ctx, t) {
 function hud(ctx, bt, t) {
   // contador
   const n = remaining(bt); let k0 = 0; for (const m of CREW) if (m.out <= bt && m.out > k0) k0 = m.out; const pz = 1 + .2 * Math.exp(-(bt - k0) * 6) * (k0 ? 1 : 0);
-  if (bt < 62) { const done = bt >= 48; const back = bt >= RET + 1.2; const txt = back ? 'QUEDAN: 6 (AHORA SÍ)' : done ? 'QUEDA: 1 · Y AGUANTA' : `QUEDAN: ${n}`; ctx.save(); ctx.translate(W / 2, 240); ctx.scale(pz, pz); ctx.font = F(900, 40); const w = ctx.measureText(txt).width; ctx.fillStyle = done ? 'rgba(120,80,0,.9)' : 'rgba(150,0,10,.9)'; ctx.strokeStyle = done ? GOLD : '#ff5060'; ctx.lineWidth = 3; ctx.shadowColor = done ? GOLD : '#ff3040'; ctx.shadowBlur = 20; rr(ctx, -w / 2 - 28, -40, w + 56, 60, 14); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(txt, 0, 4); ctx.restore(); }
+  if (bt < 46.5) { const done = bt >= 29; const back = bt >= RET + 1.2; const txt = back ? 'QUEDAN: 6 (AHORA SÍ)' : done ? 'QUEDA: 1 · Y AGUANTA' : `QUEDAN: ${n}`; ctx.save(); ctx.translate(W / 2, 240); ctx.scale(pz, pz); ctx.font = F(900, 40); const w = ctx.measureText(txt).width; ctx.fillStyle = done ? 'rgba(120,80,0,.9)' : 'rgba(150,0,10,.9)'; ctx.strokeStyle = done ? GOLD : '#ff5060'; ctx.lineWidth = 3; ctx.shadowColor = done ? GOLD : '#ff3040'; ctx.shadowBlur = 20; rr(ctx, -w / 2 - 28, -40, w + 56, 60, 14); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(txt, 0, 4); ctx.restore(); }
   let cur = null; for (const p of PHR) if (bt >= p[0]) cur = p;
-  if (cur && bt < 62) { const a = ss(cur[0], cur[0] + .4, bt) * (1 - ss(61.5, 62, bt)), y = 350 + 14 * (1 - eout((bt - cur[0]) / 1.2));
+  if (cur && bt < 46.5) { const a = ss(cur[0], cur[0] + .4, bt) * (1 - ss(46, 46.5, bt)), y = 350 + 14 * (1 - eout((bt - cur[0]) / 1.2));
     ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; let fs = 52; ctx.font = F(900, fs); let w = ctx.measureText(cur[1]).width; if (w > W - 120) { fs *= (W - 120) / w; ctx.font = F(900, fs); w = ctx.measureText(cur[1]).width; }
     ctx.fillStyle = 'rgba(0,0,0,.55)'; rr(ctx, W / 2 - w / 2 - 30, y - 48, w + 60, 72, 36); ctx.fill(); ctx.fillStyle = cur[2] ? GOLD : '#fff'; ctx.fillText(cur[1], W / 2, y + 4); ctx.restore(); }
-  if (bt >= 62) { const a = ss(62, 62.4, bt), s = eback(clamp((bt - 62) / .4)); ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.translate(W / 2, 330); ctx.scale(s, s); ctx.shadowColor = 'rgba(255,190,80,.8)'; ctx.shadowBlur = 50; ctx.fillStyle = GOLD; ctx.font = F(900, 100); ctx.fillText('SÉ EL QUE', 0, 0); ctx.fillText('SE QUEDA.', 0, 104); ctx.restore(); }
+  if (bt >= 46.5) { const a = ss(46.5, 46.9, bt), s = eback(clamp((bt - 46.5) / .4)); ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.translate(W / 2, 330); ctx.scale(s, s); ctx.shadowColor = 'rgba(255,190,80,.8)'; ctx.shadowBlur = 50; ctx.fillStyle = GOLD; ctx.font = F(900, 100); ctx.fillText('SÉ EL QUE', 0, 0); ctx.fillText('SE QUEDA.', 0, 104); ctx.restore(); }
 }
 
 // ---------- salida ----------
