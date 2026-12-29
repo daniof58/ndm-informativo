@@ -106,7 +106,29 @@ function tool(ctx, J, kind, extra = 0) {
 
 // PAPÁ — X-COOL (beats; subidón en el 16; bloques de 12 beats). Historia en espejo.
 const SON = '#cfe6ff';
-const CAPS = [[.5, 'ELLA SE FUE.'], [5, 'Y ÉL SE QUEDÓ SOLO…'], [10, '…CON LO QUE ELLA MÁS QUERÍA.'], [16, 'LE ENSEÑÓ A ANDAR.'], [20, 'TRABAJÓ POR DOS.'], [24, 'Y NO FALTÓ NI UNA NOCHE.'], [28, 'LE ENSEÑÓ A NO CAERSE.'], [34, 'HASTA QUE LE TOCÓ VOLAR.'], [40, 'LOS AÑOS PASARON…'], [43.5, '…Y ÉL SE HIZO MAYOR.'], [46.5, 'PERO EL HIJO VOLVIÓ.'], [52, 'AHORA ES ÉL QUIEN LE SUJETA.'], [57, 'Y ESTA VEZ…'], [59.5, 'DESCANSA, PAPÁ. YO ME QUEDO.']];
+const CAPS = [[.5, 'ELLA SE FUE.'], [4.5, 'ÉL LE HIZO UNA PROMESA:'], [9, '«A NUESTRO HIJO NO LE FALTARÁ NADA.»'], [16, 'LE ENSEÑÓ A ANDAR.'], [19, 'EN PIE CADA DÍA A LAS 5:00.'], [21.5, 'TRABAJÓ POR DOS.'], [24.5, 'Y NO FALTÓ NI UNA NOCHE.'], [28, 'LE ENSEÑÓ A NO CAERSE…'], [32.5, '…Y A NO RENDIRSE NUNCA.'], [36, 'HASTA QUE LE TOCÓ VOLAR.'], [40, 'LOS AÑOS PASARON…'], [43.5, '…Y ÉL SE HIZO MAYOR.'], [46.5, 'PERO EL HIJO VOLVIÓ.'], [52, 'AHORA ES ÉL QUIEN LE SUJETA.'], [57, '«TÚ NO FALLASTE NI UN DÍA…»'], [59.8, '«DESCANSA, PAPÁ. YO ME QUEDO.»']];
+const GOLDCAP = new Set([9, 57, 59.8]);
+const dayAt = (b) => b < 16 ? 0 : b < 40 ? Math.round(1 + 6569 * Math.pow((b - 16) / 24, 1.6)) : b < 52 ? Math.round(lerp(6570, 10950, (b - 40) / 12)) : 10950;
+function dayChip(ctx, b) { if (b < 16 || b >= 64) return; const d = dayAt(b), s = 'DÍA ' + String(d).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); const gold = b >= 57; ctx.save(); ctx.font = F(900, 40); const w = ctx.measureText(s).width + 50; ctx.globalAlpha = ss(16, 16.4, b); ctx.fillStyle = 'rgba(0,0,0,.6)'; rr(ctx, W - 60 - w, 250, w, 64, 32); ctx.fill(); ctx.strokeStyle = gold ? GOLD : 'rgba(255,255,255,.5)'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = gold ? GOLD : '#fff'; ctx.textAlign = 'center'; ctx.fillText(s, W - 60 - w / 2, 296); ctx.restore(); }
+function clockFace(ctx, x, y, txt, ring, t) { const sh = ring ? Math.sin(t * 60) * 5 : 0; ctx.save(); ctx.translate(x + sh, y); ctx.fillStyle = '#e8322b'; ctx.strokeStyle = '#000'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 54, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.fill(); ctx.font = F(900, 30); ctx.textAlign = 'center'; ctx.fillStyle = '#111'; ctx.fillText(txt, 0, 11); ctx.restore(); if (ring) pop(ctx, '¡RIIING!', [x, y - 90], ph1(t * 3) / 3, 40, '#fff', -.1, .3); }
+function sceneAlarm(ctx, b, t) {
+  bg(ctx, '#0d1220', '#1b2234'); CAM = { cx: 40, z: 1.7, gy: 1520 }; floor(ctx, '#141824');
+  ctx.fillStyle = '#26304a'; ctx.fillRect(120, 640, 260, 300); ctx.fillStyle = '#f4f0d8'; ctx.beginPath(); ctx.arc(300, 720, 34, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#26304a'; ctx.beginPath(); ctx.arc(286, 710, 30, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#3a2a1e'; ctx.lineWidth = 10; ctx.strokeRect(120, 640, 260, 300);
+  const up = ss(19.6, 20.6, b); const dad = up < 1 ? figure({ x: -20, sit: 1, seat: 80, lean: lerp(30, 10, up), front: [70, 80], back: [60, 86], headDy: 12 - 8 * up }) : figure({ x: -20, walk: b * Math.PI * 2.4, stride: 26, lean: 8, front: [30, 60], back: [-30, 60] });
+  const bd = toS([-110, -80]), bd2 = toS([120, 0]); ctx.fillStyle = '#3a2a1e'; ctx.fillRect(bd[0], bd[1], bd2[0] - bd[0], 30 * CAM.z);
+  figS(ctx, dad, 1, { hair: '#2b2b2b' }); const c = toS([260, -30]); clockFace(ctx, c[0], c[1] - 30, '5:00', b < 20.2, t);
+}
+function sceneStudy(ctx, b, t) {
+  bg(ctx, '#0d1220', '#1d2436'); CAM = { cx: 90, z: 1.6, gy: 1520 }; floor(ctx, '#151a26');
+  const z = CAM.z, d = toS([20, -150]), d2 = toS([300, -150]); ctx.fillStyle = '#5a3d27'; ctx.fillRect(d[0], d[1], d2[0] - d[0], 18 * z); for (const x of [30, 280]) { const q = toS([x, -132]), g = toS([x, 0]); ctx.fillRect(q[0], q[1], 12 * z, g[1] - q[1]); }
+  const lp = toS([270, -150]); const lg = ctx.createRadialGradient(lp[0], lp[1] - 60, 10, lp[0], lp[1], 420); lg.addColorStop(0, 'rgba(255,220,150,.5)'); lg.addColorStop(1, 'rgba(255,220,150,0)'); ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+  for (let k = 0; k < 4; k++) { const q = toS([150 + k * 8, -150 - k * 14]); ctx.fillStyle = ['#c0392b', '#2e86c1', '#27ae60', '#f1c40f'][k]; ctx.fillRect(q[0] - 50, q[1] - 12, 100, 13); }
+  const wr = Math.sin(t * 25) * 5; const son = scaleJ(figure({ x: 40, sit: 1, seat: 90 / .85, lean: 22, front: [76, 30 + wr], back: [70, 36], headDy: 8 }), 40, .85); const ch = toS([20, -76]); ctx.fillStyle = '#444'; ctx.fillRect(ch[0] - 50, ch[1], 100, 12);
+  const dad = figure({ x: -120, lean: 10, front: [96, 34], back: [-18, 92], headDy: 6 });
+  figS(ctx, dad, 1, { hair: '#5a5a5a' }); figS(ctx, son, .85, { col: SON, back: '#8fb2d6', hair: '#6b4a2e' });
+  clockFace(ctx, 220, 720, '5:00', false, t);
+}
+
 const scaleJ = (J, x, sc) => mapJ(J, (p) => [x + (p[0] - x) * sc, p[1] * sc]);
 const flipJ = (J, x) => mapJ(J, (p) => [2 * x - p[0], p[1]]);
 function figS(ctx, J, sc, o = {}) { const z = CAM.z, T = (pts) => pts.map(toS), w = 12 * z * sc, col = o.col || WHITE, back = o.back || '#a3a5ad';
@@ -158,18 +180,21 @@ function sceneGrave(ctx, b, t) {
   rain(ctx, t, 1 - .7 * ss(11, 15, b));
 }
 function sceneHome(ctx, b, t) {
-  bg(ctx, '#2a1d16', '#3d2a1e'); CAM = { cx: b < 20 ? lerp(-120, 60, clamp((b - 16) / 4)) : b < 24 ? 120 : 170, z: 1.7, gy: 1520 }; floor(ctx, '#2a1c14');
+  bg(ctx, '#2a1d16', '#3d2a1e'); CAM = { cx: b < 19 ? lerp(-120, 60, clamp((b - 16) / 3)) : b < 24.5 ? 120 : 170, z: 1.7, gy: 1520 }; floor(ctx, '#2a1c14');
   photo(ctx, W - 170, 760, 0);
-  if (b < 20) { poseWalkLesson(ctx, clamp((b - 16) / 4)); }
-  else if (b < 24) {
+  if (b < 19) { poseWalkLesson(ctx, clamp((b - 16) / 3)); }
+  else if (b < 21.5) { sceneAlarm(ctx, b, t); return; }
+  else if (b < 24.5) {
     const z = CAM.z, d = toS([60, -150]), d2 = toS([330, -150]); ctx.fillStyle = '#5a3d27'; ctx.fillRect(d[0], d[1], d2[0] - d[0], 18 * z); for (const x of [70, 310]) { const q = toS([x, -132]), g = toS([x, 0]); ctx.fillRect(q[0], q[1], 12 * z, g[1] - q[1]); }
     const lp = toS([290, -150]); const lg = ctx.createRadialGradient(lp[0], lp[1] - 80, 10, lp[0], lp[1], 420); lg.addColorStop(0, 'rgba(255,220,150,.45)'); lg.addColorStop(1, 'rgba(255,220,150,0)'); ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = '#ccc'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(lp[0], lp[1]); ctx.lineTo(lp[0] - 20, lp[1] - 90 * z); ctx.lineTo(lp[0] - 70, lp[1] - 110 * z); ctx.stroke();
     const lt = toS([150, -150]); ctx.fillStyle = '#222'; ctx.fillRect(lt[0], lt[1] - 70 * z, 90 * z, 70 * z); ctx.fillStyle = '#7fc4ff'; ctx.fillRect(lt[0] + 6, lt[1] - 64 * z, 90 * z - 12, 58 * z);
     const ty = Math.sin(t * 30) * 6; const dad = figure({ x: -20, sit: 1, seat: 90, lean: 18, front: [80, 20 + ty], back: [74, 26 - ty], headDy: 6 }); const ch = toS([-40, -90]); ctx.fillStyle = '#444'; ctx.fillRect(ch[0] - 50, ch[1], 110, 12); figS(ctx, dad, 1, { hair: '#2b2b2b' });
     ctx.save(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(250, 700, 50, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 5; ctx.stroke(); ctx.beginPath(); ctx.moveTo(250, 700); ctx.lineTo(250, 664); ctx.moveTo(250, 700); ctx.lineTo(276, 712); ctx.stroke(); ctx.font = F(900, 34); ctx.textAlign = 'center'; ctx.fillStyle = '#ffcf5a'; ctx.fillText('2:00', 250, 790); ctx.restore();
-  } else { const cover = ss(24.3, 25.8, b), kiss = ss(26, 26.6, b) * (1 - ss(27.2, 27.8, b)); bed(ctx, cover); const dad = figure({ x: 330, lean: 30 + 40 * kiss, front: [lerp(-60, -40, cover), lerp(40, 70, cover)], back: [-50, 60], headDy: 6 }); figS(ctx, flipJ(dad, 330), 1, { hair: '#2b2b2b' }); if (b >= 26.3) heart(ctx, [toS([52, -200])[0], toS([52, -200])[1] - 40 * ss(26.3, 27.8, b)], 1.3, 1 - ss(27.3, 28, b)); }
+  } else { const cover = ss(24.8, 26, b), kiss = ss(26.2, 26.7, b) * (1 - ss(27.3, 27.8, b)); bed(ctx, cover); const dad = figure({ x: 330, lean: 30 + 40 * kiss, front: [lerp(-60, -40, cover), lerp(40, 70, cover)], back: [-50, 60], headDy: 6 }); figS(ctx, flipJ(dad, 330), 1, { hair: '#2b2b2b' }); if (b >= 26.4) heart(ctx, [toS([52, -200])[0], toS([52, -200])[1] - 40 * ss(26.4, 27.8, b)], 1.3, 1 - ss(27.3, 28, b)); }
 }
-function scenePark(ctx, b, t) {
+function scenePark(ctx, b0, t) {
+  if (b0 >= 32.5 && b0 < 36) { sceneStudy(ctx, b0, t); return; }
+  const b = b0 < 32.5 ? 28 + (b0 - 28) * 6 / 4.5 : 34 + (b0 - 36) * 6 / 4;
   bg(ctx, '#6fa8dc', '#cfe6f5'); CAM = { cx: b < 34 ? lerp(-200, 300, clamp((b - 28) / 6)) : 60, z: 1.55, gy: 1520 }; floor(ctx, '#6aa84f');
   ctx.fillStyle = 'rgba(255,255,255,.8)'; for (let k = 0; k < 4; k++) { const x = (k * 300 + t * 20) % (W + 300) - 150; ctx.beginPath(); ctx.ellipse(x, 600 + k * 60, 90, 30, 0, 0, Math.PI * 2); ctx.fill(); }
   if (b < 34) {
@@ -201,7 +226,7 @@ function sceneYears(ctx, b, t) {
   let dad; if (b < 47.5) dad = figure({ x: 40, sit: 1, seat: 80, lean: lerp(6, 22, ss(40, 46, b)), front: [50, 40], back: [44, 46], headDy: lerp(4, 12, ss(40, 46, b)) }); else dad = figure({ x: lerp(40, 60, stand), lean: 20 - 10 * hug, front: hug > 0 ? [70, -10] : [40, 40], back: hug > 0 ? [66, -4] : [-10, 92], headDy: 6 });
   const sx = b < 46.5 ? 700 : lerp(700, 170, eio(clamp((b - 46.5) / 2))); const son = flipJ(figure({ x: sx, walk: b > 46.5 && b < 48.5 ? b * Math.PI * 2 : null, front: hug > 0 ? [60, -10] : [20, 92], back: hug > 0 ? [56, -4] : [-18, 92] }), sx);
   figS(ctx, dad, 1, { hair: dadHair(b) }); if (b >= 47.5) { const hb = toS(dad.armB[2]); if (hug === 0) { ctx.strokeStyle = '#7a5434'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(hb[0], hb[1]); ctx.lineTo(hb[0] + 6, toS([0, 0])[1]); ctx.stroke(); } }
-  if (b >= 46.5) { const sq = toS(son.armB[2]); if (hug === 0) { ctx.fillStyle = '#8a4f2e'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3; rr(ctx, sq[0] - 30, sq[1], 60, 50, 6); ctx.fill(); ctx.stroke(); } figS(ctx, son, 1, { col: SON, back: '#8fb2d6', hair: '#6b4a2e' }); }
+  if (b >= 46.5) { const sq = toS(son.armB[2]); if (hug === 0) { ctx.fillStyle = '#8a4f2e'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3; rr(ctx, sq[0] - 30, sq[1], 60, 50, 6); ctx.fill(); ctx.stroke(); } const sh = figS(ctx, son, 1, { col: SON, back: '#8fb2d6', hair: '#6b4a2e' }); bubble(ctx, sh, 'AHORA ME TOCA A MÍ.', ss(49.3, 49.6, b) * (1 - ss(51.6, 51.9, b)), { top: 600 }, 1); }
   if (hug > .5) heart(ctx, [toS([115, -340])[0], toS([115, -340])[1] - 30 * ss(49, 51, b)], 1.8, hug * (1 - ss(51.3, 52, b)));
   // año
   ctx.save(); ctx.font = F(900, 44); ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillText(['VERANO', 'OTOÑO', 'INVIERNO', 'PRIMAVERA'][season], W / 2, 600); ctx.restore();
@@ -220,13 +245,14 @@ function frame(ctx, t) {
   // viñeta cálida
   const v = ctx.createRadialGradient(W / 2, H / 2, 400, W / 2, H / 2, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   // cortes entre momentos
-  for (const k of [20, 24, 34]) { const d = Math.abs(b - k); if (d < .25) { ctx.fillStyle = `rgba(0,0,0,${1 - d / .25})`; ctx.fillRect(0, 0, W, H); } }
+  for (const k of [19, 21.5, 24.5, 32.5, 36]) { const d = Math.abs(b - k); if (d < .25) { ctx.fillStyle = `rgba(0,0,0,${1 - d / .25})`; ctx.fillRect(0, 0, W, H); } }
   for (const k of [16, 28, 40, 52]) { const d = (b - k) * B; if (d >= 0 && d < .3) { ctx.fillStyle = `rgba(255,255,255,${(k === 16 ? .7 : .4) * (1 - d / .3)})`; ctx.fillRect(0, 0, W, H); } }
   // subtítulos
   let cur = null; for (const c of CAPS) if (b >= c[0]) cur = c; const nxt = CAPS[CAPS.indexOf(cur) + 1];
-  if (cur && b < 64) { const a = ss(cur[0], cur[0] + .4, b) * (nxt ? 1 - ss(nxt[0] - .3, nxt[0], b) : 1 - ss(63.6, 64, b)); ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; const gold = cur[0] >= 59.5; let fs = gold ? 64 : 58; ctx.font = F(900, fs); const w = ctx.measureText(cur[1]).width; if (w > W - 90) { fs *= (W - 90) / w; ctx.font = F(900, fs); } ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(cur[1], W / 2, 520); if (gold) { ctx.shadowColor = 'rgba(255,190,80,.8)'; ctx.shadowBlur = 30; } ctx.fillStyle = gold ? GOLD : WHITE; ctx.fillText(cur[1], W / 2, 520); ctx.restore(); }
-  if (b >= 64) { const a = ss(64, 64.6, b); ctx.fillStyle = `rgba(0,0,0,${.7 * a})`; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.font = F(900, 86); ctx.fillStyle = WHITE; ctx.fillText('CUIDA DE QUIEN', W / 2, 880); ctx.translate(W / 2, 1010); const s = eback(clamp((b - 64.4) / .5)); ctx.scale(s, s); ctx.shadowColor = 'rgba(255,190,80,.85)'; ctx.shadowBlur = 50; ctx.fillStyle = GOLD; ctx.font = F(900, 120); ctx.fillText('TE CUIDÓ.', 0, 0); ctx.restore(); heart(ctx, [W / 2, 1150], 2.2, ss(65, 65.5, b)); }
-  const fo = ss(TOTAL - 1, TOTAL, b); if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
+  if (cur && b < 64) { const a = ss(cur[0], cur[0] + .4, b) * (nxt ? 1 - ss(nxt[0] - .3, nxt[0], b) : 1 - ss(63.6, 64, b)); ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; const gold = GOLDCAP.has(cur[0]); let fs = gold ? 64 : 58; ctx.font = F(900, fs); const w = ctx.measureText(cur[1]).width; if (w > W - 90) { fs *= (W - 90) / w; ctx.font = F(900, fs); } ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(cur[1], W / 2, 520); if (gold) { ctx.shadowColor = 'rgba(255,190,80,.8)'; ctx.shadowBlur = 30; } ctx.fillStyle = gold ? GOLD : WHITE; ctx.fillText(cur[1], W / 2, 520); ctx.restore(); }
+  if (b >= 64) { const a = ss(64, 64.6, b); ctx.fillStyle = `rgba(0,0,0,${.7 * a})`; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.font = F(900, 70); ctx.fillStyle = WHITE; ctx.fillText('LA DISCIPLINA DE UN PADRE', W / 2, 820); ctx.save(); ctx.translate(W / 2, 950); const s = eback(clamp((b - 64.4) / .5)); ctx.scale(s, s); ctx.shadowColor = 'rgba(255,190,80,.85)'; ctx.shadowBlur = 50; ctx.fillStyle = GOLD; ctx.font = F(900, 92); const ww = ctx.measureText('ES AMOR QUE NO SE VE.').width; if (ww > W - 80) ctx.scale((W - 80) / ww, (W - 80) / ww); ctx.fillText('ES AMOR QUE NO SE VE.', 0, 0); ctx.restore(); ctx.globalAlpha = a * ss(65.4, 65.8, b); ctx.font = F(800, 44); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillText('CUIDA DE QUIEN TE CUIDÓ.', W / 2, 1080); ctx.restore(); heart(ctx, [W / 2, 1170], 2, ss(65.6, 66, b)); }
+  dayChip(ctx, b);
+  const fo = ss(TOTAL - .6, TOTAL, b); if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
 }
 
 // ---------- salida ----------
